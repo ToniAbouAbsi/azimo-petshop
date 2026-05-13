@@ -1,0 +1,107 @@
+.container {
+  padding: 60px 5%;
+  background-color: #fff;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  color: var(--azimo-brown);
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--azimo-orange);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  /* Responsive columns: 1 on mobile, 2 on tablet, 4 on desktop */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-auto-rows: 250px;
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+
+.card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f5f5f5;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.skeletonCard {
+  background: linear-gradient(90deg, #f9f9f9 25%, #efefef 50%, #f9f9f9 75%);
+  background-size: 200% 100%;
+  animation: galleryShimmer 1.5s infinite linear;
+  border-radius: 24px;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes galleryShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Ensure the skeleton respects the "tall" logic even while loading */
+@media (min-width: 768px) {
+  .tall {
+    grid-row: span 2;
+  }
+}
+
+/* The "Unaligned" Look Logic */
+@media (min-width: 768px) {
+  .tall {
+    grid-row: span 2;
+  }
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  z-index: 2;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-weight: 500;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  .grid {
+    grid-auto-rows: 300px; /* Taller cards for single column mobile */
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,193 @@
+.wrapper {
+  --azimo-orange: #f06a24;
+  --azimo-dark: #141414;
+  --azimo-cream: #fcfaf7;
+
+  min-height: 100vh;
+  background-color: var(--azimo-cream);
+  position: relative;
+  overflow: hidden;
+  /* This margin-bottom pulls the carousel up to touch the hero */
+  margin-bottom: -80px;
+}
+
+.meshGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      at 0% 0%,
+      rgba(240, 106, 36, 0.08) 0,
+      transparent 50%
+    ),
+    radial-gradient(at 100% 100%, rgba(139, 78, 46, 0.05) 0, transparent 50%);
+  z-index: 0;
+}
+
+.mainContainer {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 120px 5% 100px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Header Elements */
+.premiumBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  padding: 10px 18px;
+  border-radius: 100px;
+  color: var(--azimo-orange);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  margin-bottom: 40px;
+}
+
+.brandTitleArea {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: -10px; /* Slight offset for sleek look */
+}
+
+.fluidLogo {
+  height: clamp(60px, 12vw, 120px);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.08));
+}
+
+.massiveTitle {
+  font-size: clamp(4rem, 15vw, 10rem);
+  font-weight: 900;
+  color: var(--azimo-dark);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.massiveTitle span {
+  color: var(--azimo-orange);
+}
+
+.luxurySlogan {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  color: #8b4e2e;
+  font-weight: 300;
+  margin: 20px 0 50px;
+  font-family: 'Playfair Display', serif;
+}
+
+/* The Glass Content Card */
+.infoGlass {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  padding: clamp(20px, 5vw, 50px);
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  max-width: 700px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.03);
+  margin-bottom: 60px;
+}
+
+.bodyText {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.tagline {
+  font-weight: 800;
+  color: var(--azimo-dark);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Interaction Area */
+.actionFlex {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.glowButton {
+  background: var(--azimo-dark);
+  color: white;
+  padding: 22px 50px;
+  border-radius: 100px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.glowButton:hover {
+  background: var(--azimo-orange);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(240, 106, 36, 0.3);
+}
+
+.scrollHint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aaa;
+  font-weight: 600;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* Mobile Fix: Filling the left side empty space */
+@media (max-width: 768px) {
+  .mainContainer {
+    padding: 80px 8% 120px; /* Increased side padding for better framing */
+    text-align: left; /* Keep left alignment but make it high-end */
+  }
+
+  .brandTitleArea {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .massiveTitle {
+    font-size: 5.5rem;
+  }
+
+  .infoGlass {
+    padding: 30px 20px;
+    margin-right: -20px; /* Breaks the container slightly for a "layered" look */
+  }
+
+  .actionFlex {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .glowButton {
+    width: 100%;
+    justify-content: center;
+  }
+}
